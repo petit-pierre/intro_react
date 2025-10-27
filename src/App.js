@@ -1,23 +1,48 @@
-import logo from './logo.svg';
-import './App.css';
+import { useEffect, useState } from "react";
+import AutoWriter from "./components/AutoWriter";
+import Footer from "./components/Footer";
+import Halo from "./components/Halo";
+let datas = require(`./data.json`);
 
 function App() {
+  const [chapitre, setChapitre] = useState(0);
+  const [visible, setVisible] = useState(0);
+  const [data, setData] = useState(datas[0]);
+
+  useEffect(() => {
+    document.querySelector(".content").scroll({
+      top: 10000,
+      left: 0,
+      behavior: "smooth",
+    });
+  }, [chapitre, visible, data]);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Halo></Halo>
+      <div className="content">
+        {data.map(
+          (item, i) =>
+            visible >= i && (
+              <AutoWriter
+                key={chapitre + "paragraphe" + i}
+                content={item}
+                visible={visible}
+                setVisible={setVisible}
+              />
+            )
+        )}
+        {visible === data.length && <div className="margin"></div>}
+      </div>
+      <Footer
+        data={data}
+        chapitre={chapitre}
+        visible={visible}
+        datas={datas}
+        setChapitre={setChapitre}
+        setVisible={setVisible}
+        setData={setData}
+      ></Footer>
     </div>
   );
 }

@@ -1,0 +1,29 @@
+.blur {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20svh;
+  background-color: rgba(255, 255, 255, 0.2);
+  z-index: 15;
+  pointer-events: none;
+  box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(4px);
+}
+footer {
+  position: fixed;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20svh;
+  text-align: center;
+  z-index: 18;
+  margin: 0;
+  pointer-events: none;
+  button {
+    pointer-events: all;
+  }
+}

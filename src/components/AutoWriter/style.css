@@ -1,0 +1,111 @@
+.textarea {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  min-width: 68vw;
+}
+.textarea .ReactContainer {
+  width: 2.5vw;
+  height: 2.5vw;
+  margin: 1vw;
+}
+@media (max-aspect-ratio: 1/1) {
+  .textarea .ReactContainer {
+    width: 5vw;
+    height: 5vw;
+  }
+}
+.textarea p {
+  max-width: calc(100% - 8vw);
+  margin: 0.5vw;
+  background-color: black;
+  color: #00ff00;
+  font-family: "Courier New", Courier, monospace;
+  padding: 1vw;
+  border-radius: 1vw;
+  transition: all 0.3s ease-in-out;
+}
+@media (max-aspect-ratio: 1/1) {
+  .textarea p {
+    max-width: calc(100% - 12vw);
+  }
+}
+.textarea p::-moz-selection {
+  background-color: #fdd33c;
+  color: #101010;
+  -webkit-text-fill-color: #101010;
+}
+.textarea p::selection {
+  background-color: #fdd33c;
+  color: #101010;
+  -webkit-text-fill-color: #101010;
+}
+
+.illustration {
+  margin-right: 0.5vw;
+  margin-left: 0.5vw;
+  margin-top: 0.5vw;
+  margin-bottom: auto;
+  z-index: 10;
+  width: 30vw;
+  transition: all 0.4s ease-in-out;
+  border-radius: 0.5vw;
+  cursor: pointer;
+}
+.illustration:hover {
+  transform: scale(1.05);
+}
+.illustration:hover.focus {
+  transform: scale(1);
+}
+.illustration.focus {
+  position: fixed;
+  margin: 0;
+  right: 0;
+  top: 0;
+  width: 100vw;
+  z-index: 22;
+  background-color: white;
+}
+@media (max-aspect-ratio: 1/1) {
+  .illustration {
+    width: 90vw;
+    margin-left: 7.5vw;
+  }
+}
+
+.autoWritter {
+  display: flex;
+  flex-direction: row;
+  width: 100vw;
+  position: relative;
+  margin-bottom: 20svh;
+}
+@media (max-aspect-ratio: 1/1) {
+  .autoWritter {
+    flex-direction: column;
+  }
+}
+.autoWritter .textarea {
+  width: 100vw;
+}
+
+.withPic .textarea {
+  width: 68vw;
+}
+@media (max-aspect-ratio: 1/1) {
+  .withPic .textarea {
+    width: 100vw;
+  }
+}
+
+.link {
+  margin: auto;
+  margin-top: 3vw;
+  margin-bottom: 3vw;
+}
+
+.texte {
+  display: flex;
+  flex-direction: column;
+}/*# sourceMappingURL=style.css.map */

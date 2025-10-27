@@ -1,0 +1,214 @@
+[
+  [
+    {
+      "title": "Introduction a React.js",
+      "texte": "Chers étudiants, vous avez maintenant acquis une expertise solide en HTML, CSS, PHP, et surtout en JavaScript pur. Vous avez également manipulé des outils comme des frameworks CSS et WordPress. L'heure est venue de passer à l'étape supérieure : l'adoption de votre premier Framework JavaScript d'envergure, React.js."
+    },
+    {
+      "texte": "Jusqu'à présent, pour interagir avec une page web (changer du texte, gérer un clic, envoyer une requête), vous utilisiez le JavaScript pur (ou \"Vanilla JS\") en manipulant directement le DOM (Document Object Model). Problème : Sur des applications complexes (ex. : une plateforme de streaming, un réseau social), manipuler le DOM manuellement et suivre l'état de chaque élément devient extrêmement difficile, long et source d'erreurs. Le code devient rapidement un \"plat de spaghettis\" difficile à maintenir."
+    },
+
+    {
+      "texte": "React.js est une bibliothèque JavaScript open-source développée par Facebook, qui facilite la création d'interfaces utilisateur interactives et dynamiques. Contrairement au JavaScript pur, React.js utilise un concept appelé le \"Virtual DOM\", qui permet de minimiser les manipulations directes du DOM réel, rendant les mises à jour plus rapides et plus efficaces."
+    },
+    {
+      "texte": "L'un des principaux avantages de React.js est sa capacité à décomposer l'interface utilisateur en composants réutilisables. Chaque composant gère son propre état et ses propres propriétés, ce qui facilite la maintenance et la réutilisation du code. De plus, React.js utilise un flux de données unidirectionnel, ce qui rend le suivi des changements d'état plus prévisible et plus facile à déboguer."
+    },
+    {
+      "texte": "En adoptant React.js, vous serez en mesure de créer des applications web modernes, performantes et maintenables. Vous apprendrez à structurer votre code de manière modulaire, à gérer l'état de votre application de manière efficace, et à tirer parti d'un écosystème riche en outils et bibliothèques complémentaires. Préparez-vous à franchir une nouvelle étape passionnante dans votre parcours de développement web !"
+    },
+    {
+      "texte": "Au cours de ce module, nous explorerons les concepts fondamentaux de React.js, y compris la création et la gestion des composants, le cycle de vie des composants, la gestion de l'état avec des hooks, et bien plus encore. Nous mettrons également en pratique ces concepts à travers des projets concrets, vous permettant ainsi de consolider vos compétences et de vous préparer à relever les défis du développement web moderne."
+    },
+    {
+      "texte": "À la fin de ce module, vous serez non seulement capable de créer des applications web interactives avec React.js, mais vous aurez également acquis une compréhension approfondie des meilleures pratiques en matière de développement front-end. Vous serez prêt à intégrer React.js dans vos projets futurs et à continuer à évoluer dans le domaine du développement web."
+    }
+  ],
+  [
+    {
+      "texte": "Pour commencer vous devrez installer Node.js et npm (le gestionnaire de paquets de Node.js) sur votre machine si ce n'est pas déjà fait. Vous pouvez les télécharger depuis le site officiel de Node.js:",
+      "image": "https://images.ctfassets.net/aq13lwl6616q/7cS8gBoWulxkWNWEm0FspJ/c7eb42dd82e27279307f8b9fc9b136fa/nodejs_cover_photo_smaller_size.png",
+      "lien": "https://nodejs.org/"
+    },
+    {
+      "texte": "Une fois Node.js et npm installés, vous pouvez créer une nouvelle application React en utilisant l'outil Create React App, qui configure automatiquement un environnement de développement React pour vous. Ouvrez votre terminal et suivez ces consignes :",
+      "image": "https://images.squarespace-cdn.com/content/v1/638f10c47f505a72c6c86073/742d280c-683c-41b0-ac08-c70ee193dbe9/reactJS.jpg",
+      "lien": "https://create-react-app.dev/docs/getting-started/"
+    },
+    {
+      "texte": "Après avoir créé votre application, naviguez dans le répertoire de votre projet et démarrez le serveur de développement avec la commande : npm start."
+    },
+    {
+      "texte": "Votre application React sera accessible à l'adresse http://localhost:3000 dans votre navigateur web. Voici la page d'accueil par défaut de votre nouvelle application React.",
+      "image": "https://miro.medium.com/1*4SOwKdwQh9IWoT_wGHNF4w.gif",
+      "lien": "http://localhost:3000/"
+    }
+  ],
+  [
+    {
+      "texte": "Commencons par comprendre l'arborescence d'un projet React créé avec Create React App. Voici les dossiers et fichiers principaux que vous trouverez dans le répertoire de votre projet :"
+    },
+    {
+      "texte": "node_modules/ : Ce dossier contient toutes les dépendances et bibliothèques nécessaires au fonctionnement de votre application React. Vous n'avez généralement pas besoin de modifier quoi que ce soit ici."
+    },
+    {
+      "texte": "public/ : Ce dossier contient les fichiers statiques de votre application, tels que index.html, les images, et les icônes. Le fichier index.html est le point d'entrée de votre application React."
+    },
+    {
+      "texte": "src/ : C'est ici que vous passerez la majeure partie de votre temps. Ce dossier contient le code source de votre application React, y compris les composants, les styles, et les fichiers JavaScript."
+    },
+    {
+      "texte": "package.json : Ce fichier contient les informations sur votre projet, y compris les dépendances, les scripts de build, et les configurations diverses."
+    },
+    {
+      "texte": "README.md : Un fichier markdown qui contient des informations sur votre projet. Vous pouvez le modifier pour documenter votre application."
+    },
+    {
+      "texte": "Pour démarrer le développement, ouvrez le dossier src/ dans votre éditeur de code préféré (comme Visual Studio Code). Vous y trouverez un fichier index.js qui est la porte d'entrée de votre application."
+    }
+  ],
+  [
+    {
+      "texte": "Le fichier src/index.js (ou main.jsx dans les projets Vite) est le véritable point d'entrée de votre application JavaScript. Il est chargé de faire le pont entre l'environnement React (votre code) et l'environnement du navigateur (le DOM réel)."
+    },
+    {
+      "texte": "Ce fichier nous renvoie vers App.js, ce sera le cœur de notre application. Analysons ça."
+    },
+    {
+      "texte": "La première chose que vous remarquerez, c'est cette nouvelle syntaxe : le JSX. Elle permet de décrire l'apparence de l'interface utilisateur d'une manière très intuitive, directement à côté de la logique qui la gère."
+    },
+    {
+      "texte": "Il est beaucoup plus simple d'écrire du JSX que de manipuler le DOM avec du JavaScript pur (ex. : document.createElement('div'), div.appendChild(span))."
+    }
+  ],
+  [
+    {
+      "texte": "Un fichier de composant React (souvent nommé en .js ou .jsx) suit une structure logique et invariable, que l'on peut décomposer en trois parties essentielles :"
+    },
+    {
+      "title": "1. Les Importations",
+      "texte": "C'est la première chose que l'on trouve dans un composant. Cette section permet d'importer tout ce dont le code aura besoin. Contenu typique : Les autres Composants React (que vous avez créés), Les Hooks de React (comme useState, useEffect, etc.), Les fonctions utilitaires ou les bibliothèques externes, Les fichiers de style (souvent importés avec import './styles.css')."
+    },
+    {
+      "title": "2. La Déclaration du Composant et sa Logique",
+      "texte": "Ensuite, on déclare une fonction qui contient la logique nécessaire en JavaScript (mais pas que, on verra quelques Hooks propres à React un peu plus tard)."
+    },
+    {
+      "title": "3. Le Retour (Return) et le JSX (La Vue)",
+      "texte": "Finalement, notre fonction retourne une vue dont la syntaxe est proche du HTML, avec la possibilité d'y insérer de la logique simple (.map, utilisation de variables...). Il est essentiel d'encapsuler ce code (dans une div ou une <section> par exemple). N'oubliez pas d'exporter cette fonction."
+    }
+  ],
+  [
+    {
+      "texte": "Nous allons maintenant travailler ensemble sur votre premier projet React : Memory. Commençons par consulter l'exercice.",
+      "lien": "https://drive.google.com/file/d/11gUYaNpSH4_UdvnXeiBNoJKFJXjWnpBC/view"
+    },
+    {
+      "texte": "Il est temps de réaliser ensemble des wireframes afin d'imaginer l'apparence de notre application et de définir les composants nécessaires.",
+      "image": "https://img.freepik.com/vecteurs-libre/pack-elements-du-site-dessines-main_23-2147544822.jpg?semt=ais_hybrid&w=740&q=80"
+    }
+  ],
+  [
+    {
+      "texte": "Un peu de nettoyage s'impose : supprimons le code inutile dans App.js pour laisser place à notre application",
+      "image": "./assets/images/nettoyage.png"
+    },
+    {
+      "texte": "Créons notre premier composant : une carte. Pour ce faire, créez un dossier components dans src, puis un dossier Card dans components. Afin de gagner du temps, je vous propose de faire un copier-coller du contenu du fichier App.js dans un fichier index.jsx que vous placerez dans le répertoire précédemment créé."
+    },
+    {
+      "texte": "Renommons ce composant (et son export) en Card. C'est le moment idéal pour aborder la question de ses propriétés (Props). Quels seront les éléments dont votre composant Card aura besoin pour fonctionner correctement dans un jeu de Memory ?"
+    }
+  ],
+  [
+    {
+      "texte": "Au memory les cartes fonctionnent par paires, il faudra donc savoire a laquelle appartient cette instance, ainsi nous pourrons lui assigner une image",
+      "image": "https://cdn-icons-png.freepik.com/512/107/107585.png"
+    },
+    {
+      "texte": "Nous aurons également besoin de connaître son état (retournée ou non) et nous devrons aussi savoir si la paire a été validée (trouvée)."
+    },
+    {
+      "texte": "Ces informations lui sont fournies par le composant parent (qui gère l'état global du jeu). Le composant Card doit accepter les propriétés (Props) suivantes pour gérer son affichage et son interaction : card (id), isFlipped (booléen), isMatched (booléen), handlechoice (fonction)"
+    },
+    {
+      "texte": "Dans votre fichier src/components/Card/index.jsx, modifiez la fonction Card pour qu'elle accepte l'objet props en argument, et extrayez-en les valeurs."
+    },
+    {
+      "texte": "const Card = ({ card, isFlipped, isMatched, handleChoice }) => { ... "
+    },
+    {
+      "texte": "Dans React, c'est le parent qui gère la logique d'état (isFlipped, isMatched) et le composant enfant (Card) qui gère l'interaction. Lorsque l'utilisateur clique sur une carte, la carte enfant doit informer le composant parent qu'elle a été cliquée. Elle le fait en appelant la fonction handleChoice qui lui a été passée en prop."
+    }
+  ],
+  [
+    {
+      "texte": "Voici a quoi pourrait ressembler notre composant:",
+      "image": "./assets/images/card.png"
+    },
+    {
+      "texte": "Nous allons maintenant utiliser notre composant Card dans App.js. Pour ce faire, nous allons introduire le premier et le plus important des Hooks de React : useState."
+    },
+    {
+      "texte": "Puisque nous avons vu que les variables JavaScript ne mettent pas automatiquement à jour le DOM, React nous fournit une solution : le Hook useState. Son rôle est de permettre la déclaration d'une variable d'état dans un composant. Lorsque l'état est modifié, React sait qu'il doit re-rendre le composant (mettre à jour le DOM) uniquement là où c'est nécessaire."
+    },
+    {
+      "title": "Syntaxe",
+      "texte": "const [nomDeLaVariable, setNomDeLaVariable] = useState(valeurInitiale);"
+    }
+  ],
+  [
+    {
+      "texte": "Voici un aperçu de la façon dont App.js utilisera useState:",
+      "lien": "https://l-araignee.net/App.js"
+    },
+    {
+      "texte": "Vous remarquerez l'utilisation d'un autre Hook que propose React : useEffect . Le Hook useEffect est la fonction de React qui permet d'exécuter du code suite à un rendu du composant, en réaction à un changement d'état. On l'utilise pour gérer les effets secondaires (side effects), c'est-à-dire les actions qui se produisent en dehors du simple rendu de l'interface utilisateur (comme les appels API, l'abonnement à des événements ou, dans notre cas, la logique de jeu conditionnelle)."
+    },
+    {
+      "texte": "Le useEffect prend toujours deux arguments : une fonction contenant la logique à exécuter et un tableau de dépendances ([]). Le code s'exécute uniquement si l'une des variables listées dans ce tableau change."
+    },
+    {
+      "texte": "Ici, le useEffect sert principalement à séparer l'action et la réaction :"
+    },
+    {
+      "texte": "Effet n°1 (Fin de partie): S'exécute à chaque fois que le tableau des cartes est mis à jour. Il vérifie si toutes les cartes ont l'état isMatched: true pour signaler la fin de la partie. "
+    },
+    {
+      "texte": "Effet n°2 (Vérification de paire)C'est le cœur de la logique. Il ne s'exécute que lorsque les deux choix sont définis. Il contient la logique de comparaison (pairId) et le setTimeout pour gérer le délai de mémorisation en cas de non-match, en utilisant isDisabled pour bloquer les clics. "
+    },
+    {
+      "texte": "Un tableau de dépendances vide aura pour conséquence de n'exécuter le contenu du useEffect qu'au premier rendu (montage du composant)."
+    }
+  ],
+  [
+    {
+      "texte": "Avec ce que nous venons de voir, vous devriez pouvoir créer votre Memory en React. Cependant, il existe d'autres Hooks (gestion de champs de formulaire avec useRef, mise en place d'un store avec useContext, par exemple). Vous pouvez même créer les vôtres ! Pour aller plus loin, vous pouvez mettre en place un routeur (avec React Router) ou vous intéresser à Redux (ou tout autre outil de gestion d'état)."
+    },
+    {
+      "texte": "Une fois votre application fonctionnelle, il faudra faire un build (ou une compilation) pour pouvoir la mettre en ligne : c'est un export de votre code en fichiers HTML, JS et CSS. Pour ce faire, vous devrez aller dans un terminal, vous placer à la racine de votre projet et taper :"
+    },
+    {
+      "texte": "npm run build"
+    },
+    {
+      "texte": "Vous pourrez alors héberger le contenu du dossier build généré à cette occasion."
+    },
+    {
+      "texte": "Vous pourriez avoir besoin d'un dernier petit truc : le build précédemment créé ne fonctionnera pas si elle n'est pas à la racine de votre nom de domaine, mais nous pouvons y remédier en ajoutant cette ligne au fichier package.json :"
+    },
+    {
+      "texte": "'homepage': 'https://votre-nom-de-domaine.com/memory',"
+    }
+  ],
+  [
+    {
+      "texte": "Retrouvez le code source de cette presentation ici:",
+      "lien": "https://github.com/petit-pierre/intro_react"
+    },
+    {
+      "texte": "Et le memory la:",
+      "lien": "https://l-araignee.net/memory/"
+    }
+  ]
+]

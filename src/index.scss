@@ -1,0 +1,99 @@
+:root {
+  --mouse-x: 0;
+  --mouse-y: 0;
+}
+* {
+  //outline: 1px solid rgba(255, 0, 0, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  min-height: 100svh;
+  &.fixed {
+    position: fixed;
+  }
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+p {
+  font-size: 1.5vw;
+  color: black;
+  text-align: left;
+  @media (max-aspect-ratio: 1/1) {
+    font-size: 3vw;
+  }
+}
+a {
+  font-size: 1.5vw;
+  font-weight: bold;
+  @media (max-aspect-ratio: 1/1) {
+    font-size: 3vw;
+  }
+}
+h2 {
+  padding-left: 6.5vw;
+}
+.fade {
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+.fade.active {
+  opacity: 1;
+}
+.App {
+  //position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+button {
+  align-self: center;
+  width: fit-content;
+  margin: auto;
+  padding: 1rem 2rem;
+  font-size: 1.5rem;
+  background-color: white; /* Green */
+  border: none;
+  color: black;
+  text-align: center;
+  text-decoration: none;
+  margin: 4px 2px;
+  cursor: pointer;
+  transition-duration: 0.4s;
+  box-shadow: 1vw 1vw 1vw rgba(0, 0, 0, 0.363);
+  opacity: 0.8;
+  &.clear {
+    &:hover {
+      background-color: black; /* Green */
+      color: white;
+      box-shadow: 0 0 1vw black;
+      //transform: translateY(-0.2vw);
+      scale: 0.96;
+    }
+  }
+  &.blured {
+    filter: blur(4px);
+    cursor: default;
+  }
+}
+
+.content {
+  position: relative;
+  //height: 100svh;
+  //overflow-y: scroll;
+  //padding-bottom: 20svh;
+}
+.margin {
+  height: 20svh;
+}
